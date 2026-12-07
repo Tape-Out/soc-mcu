@@ -28,6 +28,8 @@ PINS = "\n".join([
     "    soc.gpioa_pins.pin_in(0);",
     "    soc.gpiob_pins.pin_in(0);",
     "    soc.timer0_pins.capt(0);",
+    "    soc.pwm0_pins.fault_in(0);",
+    "    soc.pwm0_pins.cap_in(0);",
     "    soc.spi0_pins.io_i(0);",
     "    soc.i2c0_pins.scl_in(1);",
     "    soc.i2c0_pins.sda_in(1);",

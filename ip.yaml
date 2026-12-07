@@ -1,6 +1,6 @@
 name: soc-mcu
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 identity:
   slug: soc-mcu-tapeout
   display_name: Microcontroller reference SoC

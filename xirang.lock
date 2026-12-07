@@ -6,94 +6,94 @@ packages:
   kind: ip
   source:
     path: aclint
-  digest: sha256:a590a79da53e8ef9708aeb49e6e14351
+  digest: sha256:1f428776290388a70c52babd7ba1529a
 - name: amba
   version: 0.1.0
   kind: library
   source:
     path: amba
-  digest: sha256:d3705f25fbcad6457cff68399ff5c5aa
+  digest: sha256:459a82addcf8b1b91be0fecf505c4fd4
 - name: gpio
-  version: 0.1.0
+  version: 0.2.0
   kind: ip
   source:
     path: gpio
-  digest: sha256:26868e7e9d9c51a1a1020d80aea8c6c7
+  digest: sha256:4a4512ee9fad42f04d71c276b94db364
 - name: hwcore
   version: 0.1.0
   kind: library
   source:
     path: hwcore
-  digest: sha256:6d458b35d1377f1ebd0f54d9fb8391d0
+  digest: sha256:ccf98a0cce9f2e115b20473d4f4b42e0
 - name: i2c
   version: 0.1.0
   kind: ip
   source:
     path: i2c
-  digest: sha256:0269c2c927357237955a2e6ab6b3294e
+  digest: sha256:43ab8a506cee27c21e7ba5b3e86e53a0
 - name: pinmux
   version: 0.1.0
   kind: ip
   source:
     path: pinmux
-  digest: sha256:636a853ddaa205f5193f4bbc5b295102
+  digest: sha256:773d76896cc98da4e5456b89bf6270e2
 - name: pwm
-  version: 0.1.0
+  version: 0.2.0
   kind: ip
   source:
     path: pwm
-  digest: sha256:86891909f96cefd2dd13b4ff051d3607
+  digest: sha256:26d320b590c02681fc9c9e9b87ff5de2
 - name: rtc
   version: 0.1.0
   kind: ip
   source:
     path: rtc
-  digest: sha256:6a4fea8f981a07667c522e2b02e765b0
+  digest: sha256:49203bdc67c89de4550a850bbded089b
 - name: rvcore
   version: 0.1.0
   kind: ip
   source:
     path: rvcore
-  digest: sha256:71fd8bedfa18dbd03bbaa76d3e5d177f
+  digest: sha256:12d07bf8c7d7206271a354c3d60f70df
 - name: rvfi
   version: 0.1.0
   kind: library
   source:
     path: rvfi
-  digest: sha256:56d115d3c3953add0c38eefde5099015
+  digest: sha256:684cea9ed34530f3defd4cefdf650bb6
 - name: soc-mcu
   version: 0.1.0
   kind: ip
   source:
     path: soc-mcu
-  digest: sha256:2b25e928bba5278438f6c6441148f2dc
+  digest: sha256:e4f96e2830c35fd511c291fe6f480b7c
 - name: spi
   version: 0.1.0
   kind: ip
   source:
     path: spi
-  digest: sha256:1f507afe9bbed772d9cfc680d26d9e98
+  digest: sha256:993696e93c8df9f56e18a6145afccca5
 - name: sram
   version: 0.1.0
   kind: ip
   source:
     path: sram
-  digest: sha256:8438114cfd67aef4853cd4decb3eed0f
+  digest: sha256:346f15cdc21d2ac4c8cf833e92a4bc20
 - name: timer
   version: 0.1.0
   kind: ip
   source:
     path: timer
-  digest: sha256:7e68f5c3aa95e2de6a0d8afd7d5edc05
+  digest: sha256:1312f67644ed7df473642d1603f32a0f
 - name: uart
   version: 0.1.0
   kind: ip
   source:
     path: uart
-  digest: sha256:ec3dcf8bb3ddb79103d4e63290763603
+  digest: sha256:dcc0b64c1447b1b51b4822445c3c26a8
 - name: wdt
   version: 0.1.0
   kind: ip
   source:
     path: wdt
-  digest: sha256:5eaaec2974d77bc251fda3754e9d10eb
+  digest: sha256:ddf725288304b7e2cbae50278b9ca8dd
