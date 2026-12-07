@@ -1,35 +1,54 @@
-# soc-mcu
+<div align="center">
 
-Microcontroller reference SoC: one core, on-chip memory, the common peripherals. No MMU; the Linux target on this line is no-MMU Linux. The MMU line is [`soc-mpu`](https://github.com/Tape-Out/soc-mpu).
+<h1>soc-mcu</h1>
 
-![maturity](https://img.shields.io/badge/maturity-planned-lightgrey) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue)
+<a href="https://github.com/Tape-Out/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v0.3-2E3440?style=flat-square"></a>
+<img alt="lang" src="https://img.shields.io/badge/lang-BSV-4C6A92?style=flat-square">
+<img alt="bus" src="https://img.shields.io/badge/bus-apb4-5E81AC?style=flat-square">
+<a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
+<a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
+<a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-Part of the [Tape-Out](https://github.com/Tape-Out) IP library: Bluespec IP over the
-bus-neutral contracts in [`hwcore`](https://github.com/Tape-Out/hwcore), assembled by
-[`xirang`](https://github.com/Tape-Out/xirang). Maturity runs `planned` -> `simulated` ->
-`fpga-proven` -> `asic-ready` -> `silicon-proven`.
+<sub>A microcontroller class SoC assembled entirely from the catalogue: a core, on chip memory, the timer, and eleven peripherals, with no RTL of its own.</sub>
 
-## Status
+</div>
 
-Assembled and tested end to end in CI; the badge stays at `planned` while the assembler is being reworked.
+<hr>
 
-| Part | Repository | Configuration |
-|:--:|:--:|:--:|
-| core | [`rvcore`](https://github.com/Tape-Out/rvcore) | RV32IM, machine mode only, no MMU |
-| memory | [`sram`](https://github.com/Tape-Out/sram) | 256 words (1 KiB) at `0x8000_0000` |
-| timer and software interrupt | [`aclint`](https://github.com/Tape-Out/aclint) | one hart |
-| peripherals | `gpio` ×2 · `uart` ×2 · `timer` · `pwm` · `wdt` · `spi` · `i2c` · `rtc` · `pinmux` | at `0x1000_xxxx` |
+<h3>Architecture</h3>
 
-The core's two ports and an external APB4 port share one switch, round-robin among the on-chip managers. There is no interrupt controller: only the CLINT's software and timer interrupts reach the core, and the peripherals' interrupt lines come out as the top-level `irqs` vector.
+<div align="center">
+<table>
+<tr><th align="center" valign="middle"><small>Instance</small></th><th align="center" valign="middle"><small>IP</small></th><th align="center" valign="middle"><small>Base Address</small></th></tr>
+<tr><td align="center" valign="middle"><small><code>cpu</code></small></td><td align="center" valign="middle"><small><code>rvcore</code></small></td><td align="center" valign="middle"><small><code>-</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>mem</code></small></td><td align="center" valign="middle"><small><code>sram</code></small></td><td align="center" valign="middle"><small><code>0x80000000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>clint</code></small></td><td align="center" valign="middle"><small><code>aclint</code></small></td><td align="center" valign="middle"><small><code>0x02000000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>gpioa</code></small></td><td align="center" valign="middle"><small><code>gpio</code></small></td><td align="center" valign="middle"><small><code>0x10000000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>gpiob</code></small></td><td align="center" valign="middle"><small><code>gpio</code></small></td><td align="center" valign="middle"><small><code>0x10000100</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>uart0</code></small></td><td align="center" valign="middle"><small><code>uart</code></small></td><td align="center" valign="middle"><small><code>0x10001000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>uart1</code></small></td><td align="center" valign="middle"><small><code>uart</code></small></td><td align="center" valign="middle"><small><code>0x10001100</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>timer0</code></small></td><td align="center" valign="middle"><small><code>timer</code></small></td><td align="center" valign="middle"><small><code>0x10002000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>pwm0</code></small></td><td align="center" valign="middle"><small><code>pwm</code></small></td><td align="center" valign="middle"><small><code>0x10003000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>wdt0</code></small></td><td align="center" valign="middle"><small><code>wdt</code></small></td><td align="center" valign="middle"><small><code>0x10004000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>spi0</code></small></td><td align="center" valign="middle"><small><code>spi</code></small></td><td align="center" valign="middle"><small><code>0x10005000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>i2c0</code></small></td><td align="center" valign="middle"><small><code>i2c</code></small></td><td align="center" valign="middle"><small><code>0x10006000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>rtc0</code></small></td><td align="center" valign="middle"><small><code>rtc</code></small></td><td align="center" valign="middle"><small><code>0x10007000</code></small></td></tr>
+<tr><td align="center" valign="middle"><small><code>pinmux0</code></small></td><td align="center" valign="middle"><small><code>pinmux</code></small></td><td align="center" valign="middle"><small><code>0x1000B000</code></small></td></tr>
+</table>
+</div>
 
-## License
+<hr>
 
-任选其一：
+<h3>Usage</h3>
 
-- [MIT](LICENSE-MIT)
-- [Apache 2.0](LICENSE-APACHE)
-- [木兰宽松许可证 第2版](LICENSE-MULAN)
+```console
+$ ran lint soc-mcu
+$ ran test soc-mcu
+$ ran build soc-mcu --no-synth
+```
 
-`SPDX-License-Identifier: MIT OR Apache-2.0 OR MulanPSL-2.0`
+<hr>
 
-除非另行说明，你提交的贡献按上述三者同时授权，不附加其他条件。
+<h3>License</h3>
+
+Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).
