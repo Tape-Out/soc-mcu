@@ -24,7 +24,7 @@ packages:
   kind: library
   source:
     path: hwcore
-  digest: sha256:ccf98a0cce9f2e115b20473d4f4b42e0
+  digest: sha256:3d53806230cbf6426533a2314f3b7dee
 - name: i2c
   version: 0.1.0
   kind: ip
@@ -54,13 +54,13 @@ packages:
   kind: ip
   source:
     path: rvcore
-  digest: sha256:12d07bf8c7d7206271a354c3d60f70df
+  digest: sha256:d66de607a08105011838c25a4b464867
 - name: rvfi
   version: 0.1.0
   kind: library
   source:
     path: rvfi
-  digest: sha256:684cea9ed34530f3defd4cefdf650bb6
+  digest: sha256:0c93b8fb6b237a3744ab7a0b2dd21ece
 - name: soc-mcu
   version: 0.1.0
   kind: ip

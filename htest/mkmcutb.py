@@ -50,15 +50,24 @@ def swap(old: str, new: str) -> None:
     src = src.replace(old, new)
 
 
+swap('    "  sw   t3, 0x7F8(a0)",\n',
+     '    "  sw   t3, 0x7F8(a0)",\n'
+     '    "  lui  a2, 0x10001",\n'
+     '    "  addi t4, zero, 0x1A5",\n'
+     '    "  sw   t4, 0x18(a2)",\n'
+     '    "  lw   t5, 0x18(a2)",\n'
+     '    "  sw   t5, 0x7E8(a0)",\n')
+swap("EXPECT = [(RES, 42),", "EXPECT = [(RES - 8, 0x1A5), (RES, 42),")
+
 if knobs.get("cpu.mul", True):
     # 乘法关着时这是非法指令，那时 mtvec 还没设，核会跑飞
-    swap('    "  sw   t3, 0x7F8(a0)",\n',
-         '    "  sw   t3, 0x7F8(a0)",\n'
+    swap('    "  sw   t5, 0x7E8(a0)",\n',
+         '    "  sw   t5, 0x7E8(a0)",\n'
          '    "  addi t4, zero, 7",\n'
          '    "  addi t5, zero, 6",\n'
          '    "  mul  t6, t4, t5",\n'
          '    "  sw   t6, 0x7EC(a0)",\n')
-    swap("EXPECT = [(RES, 42),", "EXPECT = [(RES - 4, 42), (RES, 42),")
+    swap("EXPECT = [(RES - 8, 0x1A5), (RES, 42),", "EXPECT = [(RES - 8, 0x1A5), (RES - 4, 42), (RES, 42),")
 
 src = src.replace("soc-linux 的端到端测试台", "soc-mcu 的端到端测试台")
 src = src.replace("import SocLinuxPkg::*;", "import SocMcuPkg::*;")
