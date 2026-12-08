@@ -72,7 +72,7 @@ packages:
   kind: ip
   source:
     path: spi
-  digest: sha256:993696e93c8df9f56e18a6145afccca5
+  digest: sha256:9afd4830a08ca84bd346f3e3d2ec384c
 - name: sram
   version: 0.1.0
   kind: ip
